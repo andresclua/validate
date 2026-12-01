@@ -5,12 +5,14 @@ import { isSelect } from "./isSelect";
 import { isCheckbox } from "./isCheckbox";
 import { isRadio } from "./isRadio";
 import { isFile } from "./isFile";
+import { isRange } from "./isRange";
 
 // Class names the helper looks for. Override any of them with the `classNames` option.
 const DEFAULT_CLASS_NAMES = {
     group: "c--form-group-a", // wraps label + control + error message
     input: "c--form-input-a", // wrapper that receives the --error / --valid modifiers
     file: "c--form-file-a", // file inputs receive the modifiers directly
+    range: "c--form-range-a", // wraps a range input + its live value (`__title`), receives the modifiers
     error: "c--form-error-a", // element that shows the error message
 };
 
@@ -20,13 +22,15 @@ const DEFAULT_CLASS_NAMES = {
  *
  * @param {Object} options
  * @param {HTMLFormElement} options.element - The form element.
- * @param {Array} options.fields - Field configs: `{ element | elements, validationFunction, config, on }`.
+ * @param {Array} options.fields - Field configs: `{ element | elements, validationFunction, config, on, onInput }`.
+ *   `onInput({ value, element, event })` is for range inputs: it runs on every move of the slider,
+ *   before validating and whatever `on` is. The `__title` of the range wrapper is kept in sync too.
  * @param {string|Element} [options.submitButtonSelector] - Submit button (selector scoped to the form, or element).
  * @param {Function} [options.beforeSubmit] - Called before validating; return `false` to cancel.
  * @param {Function} [options.onSubmit] - Called when every field is valid.
  * @param {Function} [options.onError] - Called with the list of invalid fields.
  * @param {Object} [options.validators] - Extra validators, usable by name in `validationFunction`.
- * @param {Object} [options.classNames] - Override any of `group`, `input`, `file`, `error`.
+ * @param {Object} [options.classNames] - Override any of `group`, `input`, `file`, `range`, `error`.
  */
 export class Form {
     constructor({
@@ -61,6 +65,7 @@ export class Form {
             isCheckbox,
             isRadio,
             isFile,
+            isRange,
             ...validators,
         };
 
@@ -122,6 +127,18 @@ export class Form {
         this.fields.forEach((field) => {
             const { element, elements, on } = field;
 
+            // Range: keep the live value in sync and run `onInput` while dragging (whatever `on` is)
+            if (element instanceof Element && element.tagName === "INPUT" && element.type === "range") {
+                const { range } = this.classNames;
+                const rangeHandler = (event) => {
+                    const title = element.closest(`.${range}`)?.querySelector(`.${range}__title`);
+                    if (title) title.textContent = element.value;
+                    if (typeof field.onInput === "function") field.onInput({ value: element.value, element, event });
+                };
+                element.addEventListener("input", rangeHandler);
+                this._listeners.push({ target: element, event: "input", handler: rangeHandler });
+            }
+
             // on: null -> validate only on submit
             if (on === null) return;
 
@@ -136,7 +153,7 @@ export class Form {
     }
 
     updateFieldState(field, result) {
-        const { group, input, file, error } = this.classNames;
+        const { group, input, file, range, error } = this.classNames;
         const { element, elements } = field;
 
         const baseEl = element || (elements && elements[0]);
@@ -158,8 +175,9 @@ export class Form {
         }
 
         const isFileInput = baseEl.tagName === "INPUT" && baseEl.type === "file";
-        const wrapper = isFileInput ? baseEl : baseEl.closest(`.${input}`);
-        const baseClass = isFileInput ? file : input;
+        const isRangeInput = baseEl.tagName === "INPUT" && baseEl.type === "range";
+        const baseClass = isFileInput ? file : isRangeInput ? range : input;
+        const wrapper = isFileInput ? baseEl : baseEl.closest(`.${baseClass}`);
         if (!wrapper) return;
 
         wrapper.classList.toggle(`${baseClass}--valid`, result.isValid);

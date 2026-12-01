@@ -1,0 +1,62 @@
+<!-- Self-check for Form + range. Run `npm run build`, open this file in a browser: the page title and body say PASS or FAIL. -->
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<form id="f">
+  <div class="c--form-group-a">
+    <div class="c--form-range-a" id="w"><input class="c--form-range-a__item" type="range" id="r" min="500" max="5000" value="3000"><span class="c--form-range-a__title" id="t">3000</span></div>
+    <span class="c--form-error-a" id="e"></span>
+  </div>
+  <div class="c--form-group-a">
+    <div class="c--form-range-a" id="w2"><input type="range" id="r2" min="0" max="10" value="5"></div>
+  </div>
+  <div class="c--form-group-a">
+    <div class="c--form-input-a" id="tw"><input type="text" id="txt" value=""></div>
+  </div>
+</form>
+<pre id="out"></pre>
+<script src="../dist/validate.umd.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const log = [];
+  const check = (name, cond) => log.push((cond ? "ok   " : "FAIL ") + name);
+  const move = (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); };
+
+  try {
+    const calls = [];
+    const form = new Validate.Form({
+      element: $("f"),
+      fields: [
+        { element: $("r"), validationFunction: "isRange", config: { min: 2000 }, on: null, onInput: (p) => calls.push(p) },
+        { element: $("r2"), validationFunction: "isRange", config: { min: 8 }, on: "input" }, // no __title
+        { element: $("txt"), validationFunction: "isString", config: { required: true } },
+      ],
+    });
+
+    move($("r"), "1000");
+    check("title follows the slider", $("t").textContent === "1000");
+    check("onInput called once with value/element/event", calls.length === 1 && calls[0].value === "1000" && calls[0].element === $("r") && calls[0].event instanceof Event);
+    check("on:null -> no state class while dragging", !$("w").classList.contains("c--form-range-a--error") && !$("w").classList.contains("c--form-range-a--valid"));
+
+    move($("r2"), "3");
+    check("range without __title does not throw and validates on input", $("w2").classList.contains("c--form-range-a--error"));
+    move($("r2"), "9");
+    check("range becomes valid", $("w2").classList.contains("c--form-range-a--valid") && !$("w2").classList.contains("c--form-range-a--error"));
+
+    const invalid = form.validateAllFields();
+    check("submit: range wrapper gets --error", $("w").classList.contains("c--form-range-a--error"));
+    check("submit: error message shown", $("e").textContent === "The value must be greater than or equal to 2000.");
+    check("submit: text field still uses c--form-input-a--error", $("tw").classList.contains("c--form-input-a--error"));
+    check("submit: two invalid fields reported", invalid.length === 2);
+
+    form.destroy();
+    move($("r"), "4000");
+    check("destroy removes the range listener", $("t").textContent === "1000" && calls.length === 1);
+  } catch (err) {
+    log.push("FAIL threw: " + err.message);
+  }
+
+  const failed = log.some((l) => l.startsWith("FAIL"));
+  document.title = failed ? "FAIL" : "PASS";
+  $("out").textContent = (failed ? "FAIL" : "PASS") + "\n" + log.join("\n");
+</script>
