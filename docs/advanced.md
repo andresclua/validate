@@ -44,6 +44,7 @@ Each entry in fields controls a single input/field.
 | `validationFunction` | Yes      | A validator name (`"isString"`, `"isEmail"`, `"isNumber"`, …) or a custom function |
 | `config`             | No       | Validation configuration passed directly to the validator                          |
 | `on`                 | No       | Event that triggers validation (`"blur"`, `"input"`, or `null`)                    |
+| `onInput`            | No       | Range inputs only: `({ value, element, event })` on every move, before validating  |
 
 ```js
 {
@@ -136,6 +137,7 @@ The existing validation functions provided in this library are:
 - isCheckbox: Validates checkbox groups to ensure a minimum number of checkboxes are checked.
 - isRadio: Validates radio button groups to ensure at least one option is selected.
 - isFile: Validates file inputs based on file type and size.
+- isRange: Validates range inputs (sliders): min, max and step.
 
 Each one can be referenced by name in a field's `validationFunction` (for example `"isEmail"`), or you can pass your own function.
 
@@ -151,6 +153,7 @@ new Form({
     group: "field",        // wraps label, control and error message
     input: "field__input", // receives --error / --valid modifiers
     file: "field__file",   // file inputs receive the modifiers directly
+    range: "field__range", // wraps a range input + its `__title` (live value)
     error: "field__error", // shows the error message
   },
 });

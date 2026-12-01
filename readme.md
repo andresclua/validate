@@ -80,6 +80,7 @@ The interactive documentation site covers every validator with live playgrounds:
 | Checkbox | [Live](https://validate.andresclua.com/checkbox/basic.html) | [docs/checkbox.md](https://github.com/andresclua/validate/blob/main/docs/checkbox.md) |
 | Radio | [Live](https://validate.andresclua.com/radio/basic.html) | [docs/radio.md](https://github.com/andresclua/validate/blob/main/docs/radio.md) |
 | File | [Live](https://validate.andresclua.com/file/basic.html) | [docs/file.md](https://github.com/andresclua/validate/blob/main/docs/file.md) |
+| Range | [Live](https://validate.andresclua.com/range/basic.html) | [docs/range.md](https://github.com/andresclua/validate/blob/main/docs/range.md) |
 
 ## Do you need to validate an entire form?
 
