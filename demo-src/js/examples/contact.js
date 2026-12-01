@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         customMessage: { required: 'Email is required.', invalid: 'Enter a valid email.', corporate: 'Please use your work email.' } } },
             { element: document.getElementById('ct-subject'), validationFunction: 'isSelect', on: 'change',
               config: { required: true, customMessage: { required: 'Choose a subject.' } } },
+            { element: document.getElementById('ct-budget'), validationFunction: 'isRange', on: 'input',
+              config: { min: 2000, step: 100, customMessage: { min: 'Our projects start at 2,000.' } } },
             { element: document.getElementById('ct-message'), validationFunction: 'isString', on: 'blur',
               config: { required: true, minLength: 20, maxLength: 500,
                         customMessage: { required: 'Please write a message.', minLength: 'Give us at least 20 characters.', maxLength: 'Keep it under 500 characters.' } } },

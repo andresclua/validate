@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@andresclua/validate — Lightweight form validation for the web</title>
-    <meta name="description" content="A tiny, framework-agnostic validation library for email, number, string, select, checkbox, radio and file inputs. Zero dependencies." />
+    <meta name="description" content="A tiny, framework-agnostic validation library for email, number, string, select, checkbox, radio, file and range inputs. Zero dependencies." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
       <div class="container hero__inner">
         <p class="hero__eyebrow"><span class="hero__dot"></span><span id="hero-version"></span> · zero dependencies · framework-agnostic</p>
         <h1 class="hero__title">Validate forms.<br /><span>Nothing else.</span></h1>
-        <p class="hero__lead">A tiny validation library for email, number, string, select, checkbox, radio and file inputs. One consistent API. You own the markup and the messages.</p>
+        <p class="hero__lead">A tiny validation library for email, number, string, select, checkbox, radio, file and range inputs. One consistent API. You own the markup and the messages.</p>
 
         <div class="hero__actions">
           <a class="btn btn--primary" href="/installation.html">Get started →</a>
@@ -33,7 +33,7 @@
 
         <ul class="hero__stats">
           <li><strong>~3 kB</strong><span>gzipped</span></li>
-          <li><strong>7</strong><span>validators</span></li>
+          <li><strong>8</strong><span>validators</span></li>
           <li><strong>0</strong><span>dependencies</span></li>
           <li><strong>ES + UMD</strong><span>builds</span></li>
         </ul>
@@ -62,7 +62,7 @@
       <div class="feature-grid">
         <article class="feature"><span class="feature__n">01</span><h3>Tiny and dependency-free</h3><p>About 3 kB gzipped with every validator and the Form helper, in plain JavaScript. Nothing to install alongside it.</p></article>
         <article class="feature"><span class="feature__n">02</span><h3>Framework-agnostic</h3><p>Works in vanilla JS, React, Vue, Svelte or Angular. It validates values and never touches the DOM.</p></article>
-        <article class="feature"><span class="feature__n">03</span><h3>Seven validators</h3><p>Email, number, string, select, checkbox, radio and file, all sharing the same call shape and result object.</p></article>
+        <article class="feature"><span class="feature__n">03</span><h3>Eight validators</h3><p>Email, number, string, select, checkbox, radio, file and range, all sharing the same call shape and result object.</p></article>
         <article class="feature"><span class="feature__n">04</span><h3>Your own messages</h3><p>Every rule has a sensible default message and a <code>customMessage</code> override, ready for any language.</p></article>
         <article class="feature"><span class="feature__n">05</span><h3>Custom rules</h3><p>Add <code>customValidation</code> to email, number, string and select, or pass any function to the built-in Form helper.</p></article>
         <article class="feature"><span class="feature__n">06</span><h3>Validate when you want</h3><p>On blur, on input, on change or on submit. You choose the moment, the library only answers.</p></article>
@@ -118,6 +118,7 @@ if (!result.isValid) {
         <a class="which__row" data-group="text" href="/email/basic.html"><span>A required, well-formed email</span><b>isEmail</b><code>required: true</code></a>
         <a class="which__row" data-group="text" href="/email/corporate.html"><span>Work emails only</span><b>isEmail</b><code>type: 'corporate'</code></a>
         <a class="which__row" data-group="number" href="/number/minmax.html"><span>A number in a range</span><b>isNumber</b><code>min · max · integer</code></a>
+        <a class="which__row" data-group="number" href="/range/minmax.html"><span>A slider with an accepted range</span><b>isRange</b><code>min · max · step</code></a>
         <a class="which__row" data-group="text" href="/string/minmax-length.html"><span>Text with length limits</span><b>isString</b><code>minLength · maxLength</code></a>
         <a class="which__row" data-group="text" href="/string/pattern.html"><span>Text that must match a format</span><b>isString</b><code>pattern: /regex/</code></a>
         <a class="which__row" data-group="choice" href="/select/basic.html"><span>A real option from a dropdown</span><b>isSelect</b><code>required: true</code></a>

@@ -22,6 +22,13 @@ export const nav = [
         { label: 'Positive / Negative', href: '/number/positive-negative.html' },
         { label: 'Custom fn', href: '/number/custom-fn.html' },
       ]},
+      { label: 'Range', children: [
+        { label: 'Basic', href: '/range/basic.html' },
+        { label: 'Min / Max', href: '/range/minmax.html' },
+        { label: 'Step', href: '/range/step.html' },
+        { label: 'onInput hook', href: '/range/on-input.html' },
+        { label: 'Custom fn', href: '/range/custom-fn.html' },
+      ]},
       { label: 'String', children: [
         { label: 'Basic', href: '/string/basic.html' },
         { label: 'Min / Max length', href: '/string/minmax-length.html' },

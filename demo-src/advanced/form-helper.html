@@ -70,11 +70,13 @@ elements               NodeList       For checkbox / radio groups (use instead o
 validationFunction     string|fn      Built-in name ("isEmail", "isString"…) or custom fn
 config                 object?        Validator config passed directly to the validator
 on                     string?        Event type ("blur", "input", "change") — null = submit only
+onInput                fn?            Range inputs: ({ value, element, event }) on every move, before validating
 
 classNames (defaults):
 group    "c--form-group-a"    Wraps label, control and error message
 input    "c--form-input-a"    Wrapper that receives --error / --valid modifiers
 file     "c--form-file-a"     File inputs receive the modifiers directly
+range    "c--form-range-a"    Wraps a range input + its __title (live value), receives the modifiers
 error    "c--form-error-a"    Element that shows the error message</pre>
       </div>
     </div>

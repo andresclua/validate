@@ -10,6 +10,11 @@ export function resetForm(form, status) {
     form.reset()
     form.querySelectorAll('.c--form-input-a').forEach(w => w.classList.remove('c--form-input-a--error', 'c--form-input-a--valid'))
     form.querySelectorAll('.c--form-file-a').forEach(w => w.classList.remove('c--form-file-a--error', 'c--form-file-a--valid'))
+    form.querySelectorAll('.c--form-range-a').forEach(w => {
+        w.classList.remove('c--form-range-a--error', 'c--form-range-a--valid')
+        const title = w.querySelector('.c--form-range-a__title')
+        if (title) title.textContent = w.querySelector('input').value // form.reset() fires no input event
+    })
     form.querySelectorAll('.c--form-error-a').forEach(el => { el.textContent = '' })
     status?.classList.remove('is-visible')
 }
