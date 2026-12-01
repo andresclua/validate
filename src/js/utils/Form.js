@@ -174,15 +174,19 @@ export class Form {
             return;
         }
 
+        // The message never depends on finding a wrapper
+        if (errorSpan) errorSpan.textContent = result.isValid ? "" : result.errorMessage;
+
         const isFileInput = baseEl.tagName === "INPUT" && baseEl.type === "file";
         const isRangeInput = baseEl.tagName === "INPUT" && baseEl.type === "range";
-        const baseClass = isFileInput ? file : isRangeInput ? range : input;
-        const wrapper = isFileInput ? baseEl : baseEl.closest(`.${baseClass}`);
+        // A range outside a range wrapper falls back to the generic input wrapper
+        const rangeWrapper = isRangeInput ? baseEl.closest(`.${range}`) : null;
+        const baseClass = isFileInput ? file : rangeWrapper ? range : input;
+        const wrapper = isFileInput ? baseEl : rangeWrapper || baseEl.closest(`.${input}`);
         if (!wrapper) return;
 
         wrapper.classList.toggle(`${baseClass}--valid`, result.isValid);
         wrapper.classList.toggle(`${baseClass}--error`, !result.isValid);
-        if (errorSpan) errorSpan.textContent = result.isValid ? "" : result.errorMessage;
     }
 
     validateAllFields() {

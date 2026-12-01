@@ -27,6 +27,8 @@ A range input always has a value, so the useful rules are about *which* values y
 | `callback`          | `function` (optional) | Called with the validation result.                                                                    |
 | `debug`             | `boolean` (optional)  | Logs the element, config and result. Default: `false`.                                                |
 
+> **Keep `min` on the slider's own steps.** `step` is counted from the config `min`, not from the HTML `min`. With `<input type="range" min="500" step="200">` the slider reaches 500, 700, … 2100, 2300; a config of `{ min: 2000, step: 200 }` would expect 2000, 2200, … and reject every value the slider can produce. Pick a config `min` the slider can land on (here 2100), or leave `step` out of the config and let the HTML `step` do the work.
+
 Rules run in this order and stop at the first failure: `required`, valid number, `min`, `max`, `step`, `customValidation`.
 
 # Return Value

@@ -4,8 +4,8 @@ function f({ element: s, config: e, result: t, debug: l }) {
 function g(s, e) {
   return e && typeof e == "function" && e(s), s;
 }
-function b({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
-  var a, o, d, h, m, c, M, p;
+function V({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+  var a, o, d, c, m, h, M, p;
   const u = {
     required: "The value is required.",
     invalid: "The value must be a valid number.",
@@ -17,30 +17,30 @@ function b({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
     length: `The value must have exactly ${e.length} digits.`
   };
   let i = !0, r = null;
-  if (e.required && (s == null || s === "") && (i = !1, r = ((a = e.customMessage) == null ? void 0 : a.required) || u.required), i && isNaN(Number(s)) && (i = !1, r = ((o = e.customMessage) == null ? void 0 : o.invalid) || u.invalid), i && e.positive && Number(s) <= 0 && (i = !1, r = ((d = e.customMessage) == null ? void 0 : d.positive) || u.positive), i && e.negative && Number(s) >= 0 && (i = !1, r = ((h = e.customMessage) == null ? void 0 : h.negative) || u.negative), i && e.integer && !Number.isInteger(Number(s)) && (i = !1, r = ((m = e.customMessage) == null ? void 0 : m.integer) || u.integer), i && e.min !== void 0 && Number(s) < e.min && (i = !1, r = ((c = e.customMessage) == null ? void 0 : c.min) || u.min), i && e.max !== void 0 && Number(s) > e.max && (i = !1, r = ((M = e.customMessage) == null ? void 0 : M.max) || u.max), i && e.length !== void 0 && String(s).replace(".", "").length !== e.length && (i = !1, r = ((p = e.customMessage) == null ? void 0 : p.length) || u.length), i && typeof e.customValidation == "function") {
+  if (e.required && (s == null || s === "") && (i = !1, r = ((a = e.customMessage) == null ? void 0 : a.required) || u.required), i && isNaN(Number(s)) && (i = !1, r = ((o = e.customMessage) == null ? void 0 : o.invalid) || u.invalid), i && e.positive && Number(s) <= 0 && (i = !1, r = ((d = e.customMessage) == null ? void 0 : d.positive) || u.positive), i && e.negative && Number(s) >= 0 && (i = !1, r = ((c = e.customMessage) == null ? void 0 : c.negative) || u.negative), i && e.integer && !Number.isInteger(Number(s)) && (i = !1, r = ((m = e.customMessage) == null ? void 0 : m.integer) || u.integer), i && e.min !== void 0 && Number(s) < e.min && (i = !1, r = ((h = e.customMessage) == null ? void 0 : h.min) || u.min), i && e.max !== void 0 && Number(s) > e.max && (i = !1, r = ((M = e.customMessage) == null ? void 0 : M.max) || u.max), i && e.length !== void 0 && String(s).replace(".", "").length !== e.length && (i = !1, r = ((p = e.customMessage) == null ? void 0 : p.length) || u.length), i && typeof e.customValidation == "function") {
     const v = e.customValidation(Number(s));
     v.isValid || (i = !1, r = v.errorMessage);
   }
   const n = { isValid: i, errorMessage: r };
   return f({ element: s, config: e, result: n, debug: l }), g(n, t);
 }
-function V({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
-  var d, h, m;
+function E({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+  var d, c, m;
   const u = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, i = /^[^\s@]+@(?!gmail\.com|yahoo\.com|outlook\.com)(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/, r = {
     corporate: "The email must be associated with your company domain. Personal email providers such as Gmail, Yahoo, or Outlook are not permitted",
     invalid: "Please enter a valid email address",
     required: "This field is required"
   };
   let n = !0, a = null;
-  if (e.required && !s.trim() && (n = !1, a = ((d = e.customMessage) == null ? void 0 : d.required) || r.required), n && s && !u.test(s) && (n = !1, a = ((h = e.customMessage) == null ? void 0 : h.invalid) || r.invalid), n && e.type === "corporate" && !i.test(s) && (n = !1, a = ((m = e.customMessage) == null ? void 0 : m.corporate) || r.corporate), n && e.customValidation) {
-    const c = e.customValidation(s);
-    c.isValid || (n = !1, a = c.errorMessage);
+  if (e.required && !s.trim() && (n = !1, a = ((d = e.customMessage) == null ? void 0 : d.required) || r.required), n && s && !u.test(s) && (n = !1, a = ((c = e.customMessage) == null ? void 0 : c.invalid) || r.invalid), n && e.type === "corporate" && !i.test(s) && (n = !1, a = ((m = e.customMessage) == null ? void 0 : m.corporate) || r.corporate), n && e.customValidation) {
+    const h = e.customValidation(s);
+    h.isValid || (n = !1, a = h.errorMessage);
   }
   const o = { isValid: n, errorMessage: a };
   return f({ element: s, config: e, result: o, debug: l }), g(o, t);
 }
-function E({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
-  var a, o, d, h;
+function q({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+  var a, o, d, c;
   const u = {
     required: "This field is required",
     minLength: `The field must be at least ${e.minLength} characters long`,
@@ -48,14 +48,14 @@ function E({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
     pattern: "The field format is invalid"
   };
   let i = !0, r = null;
-  if (e.required && (!s || s.trim() === "") && (i = !1, r = ((a = e.customMessage) == null ? void 0 : a.required) || u.required), i && e.minLength && s.length < e.minLength && (i = !1, r = ((o = e.customMessage) == null ? void 0 : o.minLength) || u.minLength), i && e.maxLength && s.length > e.maxLength && (i = !1, r = ((d = e.customMessage) == null ? void 0 : d.maxLength) || u.maxLength), i && e.pattern && !e.pattern.test(s) && (i = !1, r = ((h = e.customMessage) == null ? void 0 : h.pattern) || u.pattern), i && e.customValidation) {
+  if (e.required && (!s || s.trim() === "") && (i = !1, r = ((a = e.customMessage) == null ? void 0 : a.required) || u.required), i && e.minLength && s.length < e.minLength && (i = !1, r = ((o = e.customMessage) == null ? void 0 : o.minLength) || u.minLength), i && e.maxLength && s.length > e.maxLength && (i = !1, r = ((d = e.customMessage) == null ? void 0 : d.maxLength) || u.maxLength), i && e.pattern && !e.pattern.test(s) && (i = !1, r = ((c = e.customMessage) == null ? void 0 : c.pattern) || u.pattern), i && e.customValidation) {
     const m = e.customValidation(s);
     m.isValid || (i = !1, r = m.errorMessage);
   }
   const n = { isValid: i, errorMessage: r };
   return f({ element: s, config: e, result: n, debug: l }), g(n, t);
 }
-function q({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+function y({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   var a, o;
   const u = {
     required: "Please select a valid option.",
@@ -69,7 +69,7 @@ function q({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   const n = { isValid: i, errorMessage: r };
   return f({ element: s, config: e, result: n, debug: l }), g(n, t);
 }
-function y({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+function N({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   const { minRequired: u = 1, customMessage: i = {} } = e;
   let n = Array.from(s).filter((d) => d.checked).length >= u, a = n ? null : i.minRequired || `Please select at least ${u} options.`;
   const o = { isValid: n, errorMessage: a };
@@ -81,7 +81,7 @@ function y({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
     debug: l
   }), g(o, t);
 }
-function N({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+function L({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   const { customMessage: u = {} } = e;
   let r = Array.from(s).filter((o) => o.checked).length > 0, n = r ? null : u.required || "Please select an option.";
   const a = { isValid: r, errorMessage: n };
@@ -93,7 +93,7 @@ function N({ elements: s, config: e = {}, callback: t = null, debug: l = !1 }) {
     debug: l
   }), g(a, t);
 }
-function L({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+function T({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   const { required: u = !0, allowedTypes: i = [], maxSize: r, customMessage: n = {} } = e;
   let a = !0, o = null;
   u && !s && (a = !1, o = n.required || "Please select a file."), a && s && i.length > 0 && !i.includes(s.type) && (a = !1, o = n.type || "Invalid file type. Please upload a valid file format."), a && s && r && s.size > r && (a = !1, o = n.size || `File size should not exceed ${r / 1024 / 1024}MB.`);
@@ -106,9 +106,9 @@ function L({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
     debug: l
   }), g(d, t);
 }
-function T({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
+function $({ element: s, config: e = {}, callback: t = null, debug: l = !1 }) {
   const { step: u, customValidation: i, customMessage: r = {} } = e, n = e.min ?? 0;
-  let a = b({ element: s, config: { ...e, customValidation: void 0 } });
+  let a = V({ element: s, config: { ...e, customValidation: void 0 } });
   if (a.isValid && u > 0 && s !== "" && s !== null && s !== void 0) {
     const o = (Number(s) - n) / u;
     Math.abs(o - Math.round(o)) > 1e-9 && (a = {
@@ -151,14 +151,14 @@ class S {
       // scoped to the form (important when multiple forms exist)
       submitButton: this.resolveSubmitButton(e, l)
     }, this.validators = {
-      isString: E,
-      isEmail: V,
-      isNumber: b,
-      isSelect: q,
-      isCheckbox: y,
-      isRadio: N,
-      isFile: L,
-      isRange: T,
+      isString: q,
+      isEmail: E,
+      isNumber: V,
+      isSelect: y,
+      isCheckbox: N,
+      isRadio: L,
+      isFile: T,
+      isRange: $,
       ...n
     }, this._listeners = [], this.init(), this.events();
   }
@@ -200,8 +200,8 @@ class S {
       if (t instanceof Element && t.tagName === "INPUT" && t.type === "range") {
         const { range: a } = this.classNames, o = (d) => {
           var m;
-          const h = (m = t.closest(`.${a}`)) == null ? void 0 : m.querySelector(`.${a}__title`);
-          h && (h.textContent = t.value), typeof e.onInput == "function" && e.onInput({ value: t.value, element: t, event: d });
+          const c = (m = t.closest(`.${a}`)) == null ? void 0 : m.querySelector(`.${a}__title`);
+          c && (c.textContent = t.value), typeof e.onInput == "function" && e.onInput({ value: t.value, element: t, event: d });
         };
         t.addEventListener("input", o), this._listeners.push({ target: t, event: "input", handler: o });
       }
@@ -215,14 +215,15 @@ class S {
   updateFieldState(e, t) {
     const { group: l, input: u, file: i, range: r, error: n } = this.classNames, { element: a, elements: o } = e, d = a || o && o[0];
     if (!(d instanceof Element)) return;
-    const h = d.closest(`.${l}`);
-    let m = h == null ? void 0 : h.querySelector(`.${n}`);
-    if (!m && h && (m = document.createElement("span"), m.classList.add(n), h.appendChild(m)), o) {
+    const c = d.closest(`.${l}`);
+    let m = c == null ? void 0 : c.querySelector(`.${n}`);
+    if (!m && c && (m = document.createElement("span"), m.classList.add(n), c.appendChild(m)), o) {
       m && (m.textContent = t.isValid ? "" : t.errorMessage);
       return;
     }
-    const c = d.tagName === "INPUT" && d.type === "file", M = d.tagName === "INPUT" && d.type === "range", p = c ? i : M ? r : u, v = c ? d : d.closest(`.${p}`);
-    v && (v.classList.toggle(`${p}--valid`, t.isValid), v.classList.toggle(`${p}--error`, !t.isValid), m && (m.textContent = t.isValid ? "" : t.errorMessage));
+    m && (m.textContent = t.isValid ? "" : t.errorMessage);
+    const h = d.tagName === "INPUT" && d.type === "file", p = d.tagName === "INPUT" && d.type === "range" ? d.closest(`.${r}`) : null, v = h ? i : p ? r : u, b = h ? d : p || d.closest(`.${u}`);
+    b && (b.classList.toggle(`${v}--valid`, t.isValid), b.classList.toggle(`${v}--error`, !t.isValid));
   }
   validateAllFields() {
     const e = [];
@@ -262,12 +263,12 @@ class S {
 }
 export {
   S as Form,
-  y as isCheckbox,
-  V as isEmail,
-  L as isFile,
-  b as isNumber,
-  N as isRadio,
-  T as isRange,
-  q as isSelect,
-  E as isString
+  N as isCheckbox,
+  E as isEmail,
+  T as isFile,
+  V as isNumber,
+  L as isRadio,
+  $ as isRange,
+  y as isSelect,
+  q as isString
 };

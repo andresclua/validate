@@ -13,6 +13,16 @@
   <div class="c--form-group-a">
     <div class="c--form-input-a" id="tw"><input type="text" id="txt" value=""></div>
   </div>
+  <!-- legacy: a range inside the generic input wrapper, validated with isNumber -->
+  <div class="c--form-group-a">
+    <div class="c--form-input-a" id="lw"><input type="range" id="lr" min="0" max="100" value="50"></div>
+    <span class="c--form-error-a" id="le"></span>
+  </div>
+  <!-- a range with no wrapper at all still shows its message -->
+  <div class="c--form-group-a">
+    <input type="range" id="nr" min="0" max="100" value="50">
+    <span class="c--form-error-a" id="ne"></span>
+  </div>
 </form>
 <pre id="out"></pre>
 <script src="../dist/validate.umd.js"></script>
@@ -30,6 +40,8 @@
         { element: $("r"), validationFunction: "isRange", config: { min: 2000 }, on: null, onInput: (p) => calls.push(p) },
         { element: $("r2"), validationFunction: "isRange", config: { min: 8 }, on: "input" }, // no __title
         { element: $("txt"), validationFunction: "isString", config: { required: true } },
+        { element: $("lr"), validationFunction: "isNumber", config: { min: 10 }, on: "input" },
+        { element: $("nr"), validationFunction: "isRange", config: { min: 10 }, on: "input" },
       ],
     });
 
@@ -42,6 +54,14 @@
     check("range without __title does not throw and validates on input", $("w2").classList.contains("c--form-range-a--error"));
     move($("r2"), "9");
     check("range becomes valid", $("w2").classList.contains("c--form-range-a--valid") && !$("w2").classList.contains("c--form-range-a--error"));
+
+    move($("lr"), "3");
+    check("legacy: range in c--form-input-a falls back to that wrapper", $("lw").classList.contains("c--form-input-a--error") && $("le").textContent === "The value must be greater than or equal to 10.");
+    move($("lr"), "50");
+    check("legacy: becomes valid", $("lw").classList.contains("c--form-input-a--valid") && $("le").textContent === "");
+    move($("nr"), "3");
+    check("no wrapper: error message is still shown", $("ne").textContent === "The value must be greater than or equal to 10.");
+    move($("nr"), "50");
 
     const invalid = form.validateAllFields();
     check("submit: range wrapper gets --error", $("w").classList.contains("c--form-range-a--error"));
